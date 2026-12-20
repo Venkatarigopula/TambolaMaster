@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a152b">
+<title>Tambola Master</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body class="at-home">
+<nav id="home" aria-label="Tambola Master">
+<div class="poster">
+<img src="assets/menu.jpg" alt="Tambola Master" fetchpriority="high">
+<button id="play" aria-label="Start Game">Start Game</button>
+<button id="fresh" aria-label="Restart Game">Restart Game</button>
+<button id="ads" aria-label="Remove Ads">Remove Ads</button>
+<button id="quit" aria-label="Quit">Quit</button>
+</div>
+</nav>
+<dialog id="notice"><p id="message"></p><form method="dialog"><button>OK</button></form></dialog>
+<header><button id="menu" aria-label="Main menu"><img src="assets/icons/icon-192.png" width="44" height="44" alt=""></button><h1>Tambola Master</h1>
+<span id="offline"></span>
+<button id="settings" aria-label="Voice and timing settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button>
+<button id="full" aria-label="Toggle full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></header>
+<main>
+<section class="caller">
+<div class="row"><h2>Current number</h2><strong id="status">Ready</strong></div>
+<div class="stage">
+<svg viewBox="0 0 360 140" aria-hidden="true">
+<g fill="none" stroke="#719fff" opacity=".36" transform="rotate(-12 180 70)">
+<ellipse cx="180" cy="70" rx="156" ry="35"/>
+<ellipse cx="180" cy="70" rx="134" ry="50" stroke-dasharray="3 6"/>
+</g>
+<path id="spark" fill="#ffd26b" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12" transform="translate(65 49)"/>
+<use href="#spark" transform="translate(230 40)"/><use href="#spark" transform="translate(222 0) scale(.6)"/>
+<g fill="#69e4ee"><circle cx="92" cy="90" r="4"/><circle cx="314" cy="44" r="3"/><path d="m38 76 10-5 2 4-10 5z"/></g>
+<path fill="none" stroke="#ff526d" stroke-width="5" d="m93 22 6 10m180 29 10-7M65 110l12-4m234 3 8 6"/>
+</svg>
+<div class="ring"><output id="number" aria-label="Current number" aria-live="polite">–</output></div>
+</div>
+<h2>Last five</h2><div id="recent"></div>
+<div class="actions">
+<button id="auto">▶ Start</button><button id="next">Next ▸</button>
+<button id="repeat">↻ Repeat</button><button id="reset">⟲ Restart</button>
+</div>
+<label class="row">Auto interval <select id="interval" aria-label="Seconds after speech"></select></label>
+</section>
+<section class="board">
+<div class="row"><h2>Number board</h2><span><b id="count"></b> called　 <b id="left"></b> left</span></div>
+<progress id="progress" value="0" max="90" aria-label="Game progress"></progress>
+<div id="grid"></div>
+</section>
+<section class="sound">
+<div class="row"><h2>Voice settings</h2><span id="speech" role="status"></span></div>
+<div class="options">
+<div class="voice-picker"><label for="voice">Voice</label><div><select id="voice"></select><button id="preview" type="button" aria-label="Preview selected voice" title="Preview selected voice">▶ Listen</button></div></div>
+<label>Speed<select id="rate"><option value="0.7">Slow</option><option value="1" selected>Medium</option><option value="1.3">Fast</option></select></label>
+<label>Volume <span id="level"></span><input type="range" id="volume" min="0" max="100" value="100"></label>
+<button id="hold">Pause voice</button><button id="stop">■ Stop voice</button>
+</div></section>
+</main><footer id="save" role="status"></footer>
+<dialog id="panel" aria-label="Voice and timing settings"><form method="dialog"><button>Done</button></form></dialog>
+</body></html>

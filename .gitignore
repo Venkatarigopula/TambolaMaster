@@ -1,0 +1,16 @@
+node_modules/
+.tools/
+node.zip
+www/
+*.jks
+*.keystore
+.edge*/
+
+*.apk
+*.aab
+*.pem
+*.key
+.env*
+android/capacitor-cordova-android-plugins/
+android/capacitor.settings.gradle
+android/app/capacitor.build.gradle

@@ -1,0 +1,12 @@
+<resources>
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:statusBarColor">#0a152b</item>
+        <item name="android:navigationBarColor">#0a152b</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+    <style name="Launch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#0a152b</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/launcher</item>
+        <item name="postSplashScreenTheme">@style/AppTheme</item>
+    </style>
+</resources>
